@@ -4,7 +4,7 @@ A responsive cyberbullying-awareness FAQ website.
 
 ## Features
 - Mobile-friendly layout
-- Searchable FAQ list
+- Searchable FAQ list with 34 questions and practical answers
 - Topic filters
 - Accessible expandable answers
 - Practical cyberbullying response steps and support guidance
