@@ -367,7 +367,7 @@ function renderSuggestions(){
   const label=document.createElement('span');label.textContent=value;
   button.append(mark,label);
   button.addEventListener('mousedown',event=>event.preventDefault());
-  button.addEventListener('click',()=>{search.value=value;suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');clearButton.hidden=false;runGoogleSearch(false);});
+  button.addEventListener('click',()=>{search.value=value;suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');clearButton.hidden=false;if(!showSolution(value.toLowerCase()))runGoogleSearch(false);});
   suggestionBox.append(button);
  });
  suggestionBox.hidden=suggestions.length===0;
