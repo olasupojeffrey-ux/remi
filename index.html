@@ -162,28 +162,68 @@ body.dark .awareness-card figcaption span{color:#bdc1c6}
  .omnibox-divider{height:29px}
 }
 
+
+/* Google-style homepage recreation */
+.google-home{min-height:100vh;background:#fff;color:#202124;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;position:relative}
+.google-topbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:6px 24px;font-size:13px}
+.google-topbar a{color:#202124;text-decoration:none}.google-topbar a:hover{text-decoration:underline}
+.google-top-left,.google-top-right{display:flex;align-items:center;gap:20px}.google-top-right{gap:18px}
+.google-signin{background:#0b57d0;color:#fff!important;padding:10px 24px;border-radius:22px;font-weight:600;letter-spacing:.1px}.google-signin:hover{background:#1b66d9;text-decoration:none!important;box-shadow:0 1px 3px #0003}
+.google-app-wrap{position:relative}.google-apps{width:40px;height:40px;border:0;border-radius:50%;background:transparent;display:grid;grid-template-columns:repeat(3,4px);grid-template-rows:repeat(3,4px);align-content:center;justify-content:center;gap:3px;cursor:pointer}.google-apps:hover,.google-apps[aria-expanded=true]{background:#f0f2f5}.google-apps span{width:4px;height:4px;background:#5f6368;border-radius:50%}
+.google-app-menu{position:absolute;right:-55px;top:48px;width:300px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border:1px solid #e0e3e7;border-radius:22px;box-shadow:0 4px 20px #0003;z-index:20}.google-app-menu[hidden]{display:none}.google-app-menu a{min-height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;text-decoration:none}.google-app-menu a:hover{background:#f1f5fb;text-decoration:none}.google-app-menu i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:19px;background:#f1f3f4}.app-search{color:#4285f4}.app-gmail{color:#ea4335}.app-drive{color:#0f9d58}.app-youtube{color:#f00}.app-maps{color:#34a853}.app-calendar{color:#4285f4}.app-photos{color:#fbbc04}.app-translate{color:#4285f4}.app-docs{color:#4285f4}
+.google-main{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(80px,17vh,155px) 20px 30px}
+.google-wordmark{font-family:Arial,Helvetica,sans-serif;font-size:clamp(68px,9vw,92px);font-weight:600;letter-spacing:-5px;line-height:1;margin-bottom:30px;white-space:nowrap}.google-wordmark span:nth-child(1),.google-wordmark span:nth-child(4){color:#4285f4}.google-wordmark span:nth-child(2),.google-wordmark span:nth-child(6){color:#ea4335}.google-wordmark span:nth-child(3){color:#fbbc05}.google-wordmark span:nth-child(5){color:#34a853}
+.google-search-form{width:min(100%,584px);display:flex;flex-direction:column;align-items:center}.google-search-box{height:48px;width:100%;border:1px solid #dfe1e5;border-radius:26px;display:flex;align-items:center;padding:0 13px 0 16px;gap:12px;transition:box-shadow .15s,border-color .15s}.google-search-box:hover,.google-search-box:focus-within{background:#fff;border-color:transparent;box-shadow:0 1px 6px #20212435}
+.google-search-glass{width:20px;height:20px;flex:0 0 20px;color:#9aa0a6}.google-search-box input{border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:#202124!important;flex:1;min-width:0;height:40px;font-size:16px;padding:0!important}
+.google-icon-button{border:0;background:transparent;width:28px;height:32px;display:grid;place-items:center;cursor:pointer;padding:3px;flex:0 0 28px;text-decoration:none}.google-icon-button svg{width:22px;height:22px}.google-clear{border:0;background:transparent;border-right:1px solid #dadce0;color:#5f6368;font-size:22px;padding:0 12px 2px 0;cursor:pointer}.google-clear[hidden]{display:none}
+.google-actions{display:flex;justify-content:center;gap:12px;margin-top:29px}.google-actions button{background:#f8f9fa;border:1px solid #f8f9fa;border-radius:4px;color:#3c4043;font-size:14px;padding:0 16px;height:36px;cursor:pointer}.google-actions button:hover{border-color:#dadce0;box-shadow:0 1px 1px #0001}
+.google-languages{font-size:13px;color:#4d5156;margin-top:28px}.google-languages a{color:#1a0dab;text-decoration:none;margin-left:4px}.google-languages a:hover{text-decoration:underline}
+.google-home-note{font-size:10px;text-align:center;color:#9aa0a6;padding:10px 16px}
+.google-footer{background:#f2f2f2;color:#202124;font-size:14px}.google-country{padding:15px 30px;border-bottom:1px solid #dadce0;color:#5f6368}.google-footer-links{display:flex;justify-content:space-between;gap:20px;padding:15px 30px;flex-wrap:wrap}.google-footer-links div{display:flex;gap:25px;flex-wrap:wrap}.google-footer-links a{color:#5f6368;text-decoration:none}.google-footer-links a:hover{text-decoration:underline}
+@media(max-width:600px){.google-topbar{height:56px;padding:6px 14px}.google-top-left{display:none}.google-top-right{width:100%;justify-content:flex-end;gap:14px}.google-main{padding-top:clamp(95px,19vh,150px)}.google-wordmark{font-size:66px;letter-spacing:-4px;margin-bottom:27px}.google-search-box{height:46px;gap:9px;padding-left:13px}.google-search-box input{font-size:16px}.google-footer-links{padding:15px 18px;justify-content:center}.google-footer-links div{justify-content:center;gap:17px}.google-country{text-align:center;padding:14px}.google-home-note{font-size:9px}.google-app-menu{right:-48px;width:285px}}
+@media(min-height:900px){.google-main{padding-top:clamp(150px,18vh,180px)}}
+
 </style>
 </head>
 <body>
-<header class="site-header chrome-site" id="top">
- <div class="browser-chrome">
-  <div class="tab-strip"><div class="chrome-tab"><span class="tab-favicon">S</span><span class="tab-title">Stand Up Online</span><span class="tab-close">×</span></div><div class="new-tab">+</div><div class="window-controls"><span>—</span><span>□</span><span>×</span></div></div>
-  <div class="browser-toolbar"><div class="browser-nav"><button type="button" aria-label="Back" onclick="history.back()">‹</button><button type="button" aria-label="Forward" onclick="history.forward()">›</button><button type="button" aria-label="Reload" onclick="location.reload()">↻</button></div><div class="address-bar"><span class="lock-icon">●</span><span>standuponline.org</span><span class="address-star">☆</span></div><button class="chrome-menu" type="button" aria-label="Browser menu">⋮</button></div>
-  <div class="bookmark-strip"><span class="bookmark-dot">◈</span> Stand Up Online <span class="bookmark-separator">|</span> Cyberbullying Help Centre <span class="bookmark-spacer"></span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">☾</button></div>
- </div>
- <div class="chrome-page-head">
-  <nav class="chrome-nav container" aria-label="Main navigation"><a class="brand" href="#top"><span class="brand-mark">J</span><span>Jeffrey Website</span></a><div class="nav-links" id="navLinks"><a href="#faqs">Explore FAQs</a><a href="#respond">What to do</a><a href="#support">Get support</a></div><button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button></nav>
-  <section class="chrome-hero container">
-   <span class="eyebrow">A kinder, safer digital world</span><h1>Jeffrey’s Cyberbullying <span>Help Hub</span></h1>
-   <p class="hero-copy">Learn about cyberbullying, recognise harmful online behaviour and find clear steps for staying safe and getting support.</p>
-   <div class="chrome-omnibox" role="search"><span class="google-g" aria-hidden="true"><b>G</b></span><span class="omnibox-search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search Jeffrey Website or ask a question" aria-label="Search cyberbullying and online safety answers"><button class="omnibox-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear">×</button><span class="omnibox-divider" aria-hidden="true"></span><button class="omnibox-submit" id="webSearch" type="button"><span class="submit-full">Get answer</span><span class="submit-short">Search</span></button></div><div class="quick-prompts"><span>Try asking:</span><button type="button" data-question="How can I protect my privacy online?">How do I stay safe?</button><button type="button" data-question="What should I do if someone cyberbullies me?">What should I do?</button></div>
- <section class="answer-panel" id="answerPanel" aria-live="polite" hidden>
-  <div class="answer-top"><span class="answer-label">JEFFREY SEARCH ANSWER</span><button type="button" id="closeAnswer" aria-label="Close answer">×</button></div>
-  <h2 id="answerTitle">Your answer</h2><div id="answerBody"></div>
-  <div class="answer-matches" id="answerMatches"></div>
- </section>
-  </section>
- </div>
+<header class="google-home" id="top">
+ <nav class="google-topbar" aria-label="Google-style navigation">
+  <div class="google-top-left"><a href="#faqs">About</a><a href="#faqs">Cyberbullying Help</a></div>
+  <div class="google-top-right">
+   <a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
+   <a href="https://images.google.com/" target="_blank" rel="noopener">Images</a>
+   <div class="google-app-wrap"><button class="google-apps" id="googleApps" type="button" aria-label="Google apps" aria-expanded="false" title="Google apps"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></button>
+    <div class="google-app-menu" id="googleAppMenu" hidden>
+     <a href="https://www.google.com/" target="_blank" rel="noopener"><i class="app-search">G</i>Search</a>
+     <a href="https://mail.google.com/" target="_blank" rel="noopener"><i class="app-gmail">M</i>Gmail</a>
+     <a href="https://drive.google.com/" target="_blank" rel="noopener"><i class="app-drive">▲</i>Drive</a>
+     <a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="app-youtube">▶</i>YouTube</a>
+     <a href="https://maps.google.com/" target="_blank" rel="noopener"><i class="app-maps">◆</i>Maps</a>
+     <a href="https://calendar.google.com/" target="_blank" rel="noopener"><i class="app-calendar">31</i>Calendar</a>
+     <a href="https://photos.google.com/" target="_blank" rel="noopener"><i class="app-photos">●</i>Photos</a>
+     <a href="https://translate.google.com/" target="_blank" rel="noopener"><i class="app-translate">文</i>Translate</a>
+     <a href="https://docs.google.com/" target="_blank" rel="noopener"><i class="app-docs">▤</i>Docs</a>
+    </div>
+   </div>
+   <a class="google-signin" href="https://accounts.google.com/" target="_blank" rel="noopener">Sign in</a>
+  </div>
+ </nav>
+ <main class="google-main">
+  <div class="google-wordmark" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></div>
+  <form class="google-search-form" id="googleSearchForm" role="search">
+   <div class="google-search-box">
+    <svg class="google-search-glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input id="search" name="q" type="search" autocomplete="off" title="Search" aria-label="Search Google" placeholder="">
+    <button class="google-icon-button" id="voiceSearch" type="button" aria-label="Search by voice" title="Search by voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path fill="#34a853" d="M18 11a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.94V22h2v-3.06A8 8 0 0 0 20 11Z"/><path fill="#ea4335" d="M12 2a3 3 0 0 0-3 3v3h6V5a3 3 0 0 0-3-3Z"/></svg></button>
+    <a class="google-icon-button" href="https://lens.google.com/" target="_blank" rel="noopener" aria-label="Search by image" title="Search by image"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M8 4 6.7 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.7L16 4H8Z"/><circle cx="12" cy="13" r="4" fill="#fff"/><circle cx="12" cy="13" r="2.2" fill="#ea4335"/><path d="M10.4 11.5a2.2 2.2 0 0 1 3.2 0" fill="none" stroke="#fbbc04" stroke-width="1.4"/></svg></a>
+    <button class="google-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>×</button>
+   </div>
+   <div class="google-actions"><button type="submit">Google Search</button><button type="button" id="luckySearch">I'm Feeling Lucky</button></div>
+  </form>
+  <div class="google-languages">Google offered in: <a href="https://www.google.com/?hl=en">English</a></div>
+ </main>
+ <div class="google-home-note">An independent Google-style homepage demo by Jeffrey Website. Not affiliated with Google.</div>
+ <footer class="google-footer"><div class="google-country">Nigeria</div><div class="google-footer-links"><div><a href="#faqs">About</a><a href="#faqs">Advertising</a><a href="#faqs">Business</a><a href="https://www.google.com/search/howsearchworks/" target="_blank" rel="noopener">How Search works</a></div><div><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a><a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a><a href="#faqs">Settings</a><a href="#faqs">Jeffrey Help Centre</a></div></div></footer>
 </header>
 
 <section class="visual-awareness" aria-labelledby="visual-awareness-title">
@@ -341,48 +381,26 @@ document.querySelectorAll('[data-question]').forEach(button=>button.addEventList
 }));
 
 
-const answerPanel=document.getElementById('answerPanel');
-const answerTitle=document.getElementById('answerTitle');
-const answerBody=document.getElementById('answerBody');
-const answerMatches=document.getElementById('answerMatches');
-function makeAnswer(raw){
- const q=raw.toLowerCase();
- if(/someone.*(bully|bullied)|friend.*(bully|bullied)|see.*(bully|bullying)|being bullied/.test(q)){
-  return {title:'What to do when someone is being bullied',html:'<p>First, make sure the person is safe. Let them know they are not alone and that the bullying is not their fault.</p><ul><li><strong>Listen calmly.</strong> Give them a chance to explain without blaming or judging them.</li><li><strong>Do not join in.</strong> Do not laugh, like, comment on, or forward hurtful posts.</li><li><strong>Support them privately.</strong> Ask what would help and encourage them to speak with a trusted adult, teacher, parent or school counsellor.</li><li><strong>Keep safe records.</strong> If it is happening online, save relevant messages or links only when safe. Do not spread private material.</li><li><strong>Get adult help.</strong> If there are threats, pressure, or immediate danger, tell a trusted adult straight away.</li></ul><p>If you are the person being bullied, you deserve help. You do not have to handle it alone.</p>'};
- }
- if(/what should i do|i am being bullied|bullying me|cyberbully me/.test(q)){
-  return {title:'What you can do if you are being bullied',html:'<p>You do not deserve to be treated this way, and it is not your fault. You do not have to reply or confront the person.</p><ul><li>Step away from the conversation if you need to.</li><li>Tell a trusted adult, caregiver, teacher or school counsellor.</li><li>Use the platform tools to block or mute the account.</li><li>Keep relevant messages or links if it is safe to do so.</li><li>If anyone threatens you or makes you feel in immediate danger, seek help from a trusted adult right away.</li></ul>'};
- }
- if(/protect.*privacy|privacy online|stay safe|secure.*account|password/.test(q)){
-  return {title:'Ways to protect your privacy online',html:'<p>Keep control of your personal information and make it harder for strangers to contact or impersonate you.</p><ul><li>Use a strong, unique password and turn on two-factor authentication.</li><li>Keep your address, school, phone number, passwords and live location private.</li><li>Check who can see your posts, tag you or message you.</li><li>Do not open suspicious links or share verification codes.</li><li>Ask a trusted adult if a message or request makes you uncomfortable.</li></ul>'};
- }
- if(/fake account|impersonat|pretend.*me/.test(q)){
-  return {title:'What to do about a fake account',html:'<p>Do not argue with the account or share more personal information. Save the profile link if safe, use the platform’s impersonation or safety tools, and tell a trusted adult. Check your own account privacy and passwords too.</p>'};
- }
- if(/threat|blackmail|private image|intimate image|pressure.*send/.test(q)){
-  return {title:'If someone is threatening or pressuring you',html:'<p>Take this seriously. Do not meet the person, send more information, or handle it alone. Tell a trusted adult promptly and ask them to help you use the platform’s safety tools. If you may be in immediate danger, move somewhere safe and seek urgent local help. You are not to blame for someone else’s threats.</p>'};
- }
- if(/what is cyberbullying|define cyberbullying|meaning of cyberbullying/.test(q)){
-  return {title:'What cyberbullying means',html:'<p>Cyberbullying is bullying that happens through digital devices and online spaces, such as social media, messaging apps, games or websites. It can include repeated insults, threats, spreading rumours, impersonation or sharing humiliating content.</p><p>People deserve respect online just as they do face to face.</p>'};
- }
- return null;
-}
-function showAnswer(){
+function runGoogleSearch(lucky=false){
  const query=search.value.trim();
- if(!query){search.focus();search.placeholder='Type a question to get an answer…';return;}
- const generated=makeAnswer(query);
- const matches=items.filter(item=>item.textContent.toLowerCase().includes(query.toLowerCase().split(/\\s+/).filter(w=>w.length>3).slice(0,4).join(' ')));
- const best=items.filter(item=>{const words=query.toLowerCase().split(/\\W+/).filter(w=>w.length>3);return words.some(w=>item.textContent.toLowerCase().includes(w));}).slice(0,3);
- if(generated){answerTitle.textContent=generated.title;answerBody.innerHTML=generated.html;}
- else if(best.length){const first=best[0];answerTitle.textContent=first.querySelector('.faq-q').textContent;answerBody.innerHTML=first.querySelector('.faq-answer').innerHTML;}
- else {answerTitle.textContent='Let’s find the right help';answerBody.innerHTML='<p>I could not find an exact answer in this website yet. Try using simpler words such as “someone is bullying me”, “privacy”, “fake account” or “online threats”. You can also browse the questions below. If this is happening to you, tell a trusted adult who can help.</p>';}
- answerMatches.innerHTML='';
- if(best.length){const heading=document.createElement('strong');heading.textContent='RELATED QUESTIONS';answerMatches.appendChild(heading);best.forEach(item=>{const b=document.createElement('button');b.type='button';b.textContent=item.querySelector('.faq-q').textContent;b.addEventListener('click',()=>{item.scrollIntoView({behavior:'smooth',block:'center'});const q=item.querySelector('.faq-q');q.setAttribute('aria-expanded','true');q.nextElementSibling.hidden=false;});answerMatches.appendChild(b);});}
- answerPanel.hidden=false;answerPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(!query){search.focus();return;}
+ const url='https://www.google.com/search?q='+encodeURIComponent(query)+(lucky?'&btnI=1':'');
+ window.location.href=url;
 }
-document.getElementById('webSearch').addEventListener('click',showAnswer);
-search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();showAnswer();}});
-document.getElementById('closeAnswer').addEventListener('click',()=>answerPanel.hidden=true);
+document.getElementById('googleSearchForm').addEventListener('submit',event=>{event.preventDefault();runGoogleSearch(false);});
+document.getElementById('webSearch').addEventListener('click',()=>runGoogleSearch(false));
+document.getElementById('luckySearch').addEventListener('click',()=>runGoogleSearch(true));
+const clearButton=document.getElementById('clearSearch');
+search.addEventListener('input',()=>{clearButton.hidden=!search.value;});
+clearButton.addEventListener('click',()=>{search.value='';clearButton.hidden=true;search.focus();});
+const appsButton=document.getElementById('googleApps'),appsMenu=document.getElementById('googleAppMenu');
+appsButton.addEventListener('click',()=>{const open=appsButton.getAttribute('aria-expanded')!=='true';appsButton.setAttribute('aria-expanded',String(open));appsMenu.hidden=!open;});
+document.addEventListener('click',event=>{if(!event.target.closest('.google-app-wrap')){appsButton.setAttribute('aria-expanded','false');appsMenu.hidden=true;}});
+document.getElementById('voiceSearch').addEventListener('click',()=>{
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){search.placeholder='Voice search is not available in this browser';return;}
+ const recognition=new SpeechRecognition();recognition.lang='en-NG';recognition.onresult=event=>{search.value=event.results[0][0].transcript;clearButton.hidden=false;runGoogleSearch(false);};recognition.onerror=()=>{search.placeholder='Voice search unavailable. Type your search instead.';};recognition.start();
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 update();
 </script>
