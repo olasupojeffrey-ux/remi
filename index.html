@@ -369,22 +369,43 @@ filters.forEach(button=>button.addEventListener('click',()=>{
 
 search.addEventListener('input',update);
 const suggestionBox=document.getElementById('searchSuggestions');
-const popularSuggestions=['Cyberbullying meaning','How to stay safe online','How to report cyberbullying','Online privacy tips','What to do about fake accounts','How to support someone being bullied','Google search','Latest news','Weather today','Sports news'];
+const suggestionTopics=[
+ 'How to stay safe online',
+ 'How to report cyberbullying',
+ 'How to stop cyberbullying',
+ 'How to protect my privacy online',
+ 'How to block someone online',
+ 'How to create a strong password',
+ 'How to identify fake accounts',
+ 'How to recover a hacked account',
+ 'How to use the internet safely',
+ 'How to help a friend being bullied',
+ 'What is cyberbullying',
+ 'What to do if someone is bullying me',
+ 'Where to get help with online safety',
+ 'Latest news',
+ 'Football news',
+ 'Weather today',
+ 'Music',
+ 'Movies',
+ 'Online games'
+];
 let selectedSuggestion=-1;
 function renderSuggestions(){
  const q=search.value.trim();
  if(!q){suggestionBox.innerHTML='';suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');return;}
  const lower=q.toLowerCase();
- const matches=popularSuggestions.filter(x=>x.toLowerCase().includes(lower));
- const suggestions=[q,...matches.filter(x=>x.toLowerCase()!==lower)].slice(0,6);
- if(suggestions.length<5){
-  [q+' meaning',q+' latest news',q+' images',q+' videos',q+' online'].forEach(value=>{
-   if(suggestions.length<6&&!suggestions.some(x=>x.toLowerCase()===value.toLowerCase()))suggestions.push(value);
-  });
+ let matches=suggestionTopics.filter(value=>value.toLowerCase().startsWith(lower));
+ if(!matches.length)matches=suggestionTopics.filter(value=>value.toLowerCase().includes(lower));
+ const suggestions=[...matches];
+ if(!suggestions.some(value=>value.toLowerCase()===lower))suggestions.unshift(q);
+ if(suggestions.length<6){
+  const extras=[q+' news',q+' images',q+' videos',q+' meaning',q+' websites'];
+  extras.forEach(value=>{if(suggestions.length<6&&!suggestions.some(item=>item.toLowerCase()===value.toLowerCase()))suggestions.push(value);});
  }
  suggestionBox.innerHTML='';
  selectedSuggestion=-1;
- suggestions.forEach((value,index)=>{
+ suggestions.slice(0,7).forEach((value,index)=>{
   const button=document.createElement('button');
   button.type='button';button.className='search-suggestion';button.setAttribute('role','option');button.setAttribute('aria-selected','false');
   const mark=document.createElement('span');mark.className='suggestion-mark';mark.textContent='⌕';
@@ -394,8 +415,8 @@ function renderSuggestions(){
   button.addEventListener('click',()=>{search.value=value;suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');clearButton.hidden=false;runGoogleSearch(false);});
   suggestionBox.append(button);
  });
- suggestionBox.hidden=false;
- search.setAttribute('aria-expanded','true');
+ suggestionBox.hidden=suggestions.length===0;
+ search.setAttribute('aria-expanded',String(!suggestionBox.hidden));
 }
 search.addEventListener('input',renderSuggestions);
 search.addEventListener('keydown',event=>{
@@ -409,7 +430,6 @@ search.addEventListener('keydown',event=>{
  }else if(event.key==='Escape'){suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');}
 });
 document.addEventListener('click',event=>{if(!event.target.closest('.google-search-form')){suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');}});
-
 
 document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';update();search.focus()});
 function setAll(open){items.filter(item=>!item.hidden).forEach(item=>{const button=item.querySelector('.faq-q');button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;});}
