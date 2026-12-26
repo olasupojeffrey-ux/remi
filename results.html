@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Search results with image previews on Jeffrey Website">
+<title>Search results | Jeffrey Website</title>
+<style>
+:root{--blue:#1a73e8;--ink:#202124;--muted:#5f6368;--line:#dadce0;--bg:#fff;--soft:#f8fafd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5;padding:15px clamp(16px,4vw,48px)}
+.top{display:flex;align-items:center;gap:28px;max-width:1200px;margin:auto}.brand{font-size:25px;font-weight:800;letter-spacing:-1.5px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand span{color:var(--blue)}
+form{display:flex;align-items:center;width:min(680px,100%);height:46px;border:1px solid var(--line);border-radius:25px;padding:0 16px;box-shadow:0 1px 5px #20212420}form:focus-within,form:hover{box-shadow:0 2px 8px #20212430}input{flex:1;min-width:0;border:0;outline:0;font-size:16px;color:var(--ink);background:transparent}form button{border:0;background:transparent;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;padding:8px}
+main{max-width:1100px;margin:26px auto;padding:0 22px}.meta{color:var(--muted);font-size:13px;margin:10px 0 20px}.tabs{display:flex;gap:25px;border-bottom:1px solid var(--line);margin-bottom:22px}.tabs a{padding:12px 2px;color:var(--muted);text-decoration:none}.tabs a.active{color:var(--blue);border-bottom:3px solid var(--blue);font-weight:700}
+h1{font-size:22px;margin:20px 0 8px}.section-note{color:var(--muted);font-size:13px;margin:0 0 16px}
+.solution{border:1px solid #d6e7d9;background:#f7fcf8;border-radius:16px;padding:20px 22px;margin:0 0 28px}.solution[hidden]{display:none}.tag{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#188038}.solution h2{font-size:21px;margin:9px 0}.solution p{line-height:1.6;color:#48515b}.solution li{margin:8px 0;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.image-card{min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}.image-card:hover{transform:translateY(-2px);box-shadow:0 4px 14px #20212420}.image-card img{width:100%;height:170px;object-fit:cover;display:block;background:#f1f3f4}.image-card span{display:block;padding:10px 11px;font-size:13px;line-height:1.4}.status{padding:22px;color:var(--muted);background:var(--soft);border-radius:12px}.web-link{display:inline-block;margin:22px 0 50px;color:var(--blue);text-decoration:none;font-weight:700}.web-link:hover{text-decoration:underline}.footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.image-card img{height:150px}}
+@media(max-width:560px){header{padding:12px}.top{gap:13px;flex-wrap:wrap}.brand{font-size:22px}form{order:2;width:100%}main{padding:0 14px;margin-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.image-card img{height:135px}.solution{padding:16px}}
+</style></head>
+<body>
+<header><div class="top"><a class="brand" href="index.html">JEFFREY<span>.</span></a><form id="searchForm" role="search"><input id="query" name="q" aria-label="Search" placeholder="Search the web or explore this website"><button type="submit">Search</button></form></div></header>
+<main><div class="meta" id="meta">Preparing your results…</div><nav class="tabs"><a class="active" href="#images">Images</a><a id="webTab" href="#" target="_blank" rel="noopener">Web</a><a href="index.html#faqs">Help Centre</a></nav>
+<section class="solution" id="solution" hidden><div class="tag">JEFFREY WEBSITE · QUICK SOLUTION</div><h2 id="solutionTitle"></h2><p id="solutionIntro"></p><ol id="solutionSteps"></ol><p id="solutionExtra"></p></section>
+<section id="images"><h1>Images</h1><p class="section-note">Image previews related to your search.</p><div class="grid" id="imageGrid"></div><div class="status" id="status">Loading image results…</div></section>
+<a class="web-link" id="moreWeb" href="#" target="_blank" rel="noopener">See more web results ↗</a>
+</main><footer class="footer">JEFFREY WEBSITE · Search, learn and stay safe online.</footer>
+<script>
+const params=new URLSearchParams(location.search),q=(params.get('q')||'').trim(),queryInput=document.getElementById('query'),meta=document.getElementById('meta');
+queryInput.value=q;document.title=(q?q+' | ':'')+'Search results | Jeffrey Website';
+const google='https://www.google.com/search?q='+encodeURIComponent(q);
+document.getElementById('webTab').href=google;document.getElementById('moreWeb').href=google;
+meta.textContent=q?'Search results for “'+q+'”':'Enter a search above to get started.';
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const value=queryInput.value.trim();if(value)location.href='results.html?q='+encodeURIComponent(value);});
+const solutions=[
+{keys:['dragging me','drag me','roasting me','insulting me','making fun of me','online hate','hate comments','calling me names','trolling me','everyone is insulting'],title:'People are targeting or insulting me online',intro:'Being mocked or insulted online can feel overwhelming. You do not have to win an argument or handle it alone.',steps:['Pause and do not reply while upset. Avoid insults or threats back.','Save relevant usernames, dates and post links where safe.','Block or mute the accounts and report abusive posts or messages.','Tell a trusted adult, caregiver or teacher and ask for support.'],extra:'If posts include threats, personal information or attempts to find you offline, tell a trusted adult immediately and seek urgent local help if you may be in danger.'},
+{keys:['rumour','rumors','rumours','spreading stories'],title:'Someone is spreading rumours about me',intro:'You do not need to repost the rumour or start a public argument to defend yourself.',steps:['Keep a record of the post, account and date if safe.','Report the content and ask a trusted adult or school staff member for help.','If you respond, keep it brief and calm; avoid sharing private details.','Ask friends not to spread or forward the rumour.'],extra:'Involve a trusted adult promptly if the rumour includes threats or private information.'},
+{keys:['group chat','groupchat','class group'],title:'I am being bullied in a group chat',intro:'You are allowed to step away from a group that makes you feel unsafe.',steps:['Mute or leave the group if that feels safest.','Keep relevant message details where safe; do not forward harmful posts.','Report abusive messages or the group using the app tools.','Show a trusted adult what is happening.'],extra:'Do not arrange to meet or confront the people involved on your own.'},
+{keys:['embarrassing picture','embarrassing photo','posted my picture','shared my photo','private photo','intimate image'],title:'Someone shared a picture of me without permission',intro:'You deserve privacy and respect. Do not retaliate or share the picture further.',steps:['Do not download, forward or repost an intimate or private image.','Save the post link, account name and date if safe, without copying the image.','Report the post for privacy or harassment.','Tell a trusted adult immediately.'],extra:'If the image is intimate or someone is pressuring you for images, do not respond to demands or send anything. Get adult help right away.'},
+{keys:['threatening me','threat','blackmail','extort','scaring me'],title:'Someone is threatening or pressuring me online',intro:'Take threats seriously. Do not meet or confront the person alone.',steps:['Stop replying and do not agree to meet.','Keep relevant usernames, messages and links if safe.','Block and report the account when safe.','Tell a trusted adult immediately and ask for help.'],extra:'If you believe you or someone else is in immediate danger, contact local emergency services with help from a trusted adult.'},
+{keys:['fake account','impersonating me','pretending to be me'],title:'Someone is pretending to be me online',intro:'A fake account can be reported. You do not need to contact or threaten the person behind it.',steps:['Report the profile as impersonation through the platform.','Tell friends the account is not yours and ask them not to engage.','Secure your real account with a unique password and two-step verification.','Tell a trusted adult and keep the fake profile link.'],extra:'Never share your password or verification codes with anyone claiming they can remove the account.'},
+{keys:['bullying me','cyberbullying','being bullied','online bully'],title:'I am being bullied online. What can I do?',intro:'It is not your fault, and you do not have to deal with it by yourself.',steps:['Pause and move away from the conversation if needed.','Keep useful evidence where safe.','Block or mute the account and report the behaviour.','Tell a trusted adult, caregiver or teacher and ask them to help make a plan.'],extra:'If there are threats, stalking or pressure to share private images, get adult help immediately.'}
+];
+const match=solutions.find(s=>s.keys.some(k=>q.toLowerCase().includes(k)));
+if(match){document.getElementById('solution').hidden=false;document.getElementById('solutionTitle').textContent=match.title;document.getElementById('solutionIntro').textContent=match.intro;const list=document.getElementById('solutionSteps');match.steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;list.append(li)});document.getElementById('solutionExtra').textContent=match.extra;}
+async function loadImages(){
+ const grid=document.getElementById('imageGrid'),status=document.getElementById('status');
+ if(!q){status.textContent='Type something in the search bar to see image results.';return;}
+ try{
+ const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480&format=json&origin=*';
+ const response=await fetch(api);if(!response.ok)throw new Error('Image search unavailable');
+ const data=await response.json();const pages=Object.values(data.query?.pages||{});
+ const valid=pages.filter(p=>p.imageinfo?.[0]?.thumburl);
+ if(!valid.length){status.textContent='No image previews were found for this search. Try different words or use the web image search link below.';return;}
+ status.hidden=true;
+ valid.forEach(page=>{const info=page.imageinfo[0],title=page.title.replace(/^File:/,'').replace(/\.[^.]+$/,'');const a=document.createElement('a');a.className='image-card';a.href=info.descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.src=info.thumburl;img.alt=title;img.loading='lazy';const label=document.createElement('span');label.textContent=title;a.append(img,label);grid.append(a);});
+ }catch(e){status.textContent='Image previews could not load right now. Check your connection or open web image results.';}
+}
+const fallback=document.createElement('a');fallback.className='web-link';fallback.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);fallback.target='_blank';fallback.rel='noopener';fallback.textContent='Open more image results on the web ↗';document.getElementById('images').append(fallback);
+loadImages();
+</script></body></html>
