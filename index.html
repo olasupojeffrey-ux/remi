@@ -369,12 +369,19 @@ filters.forEach(button=>button.addEventListener('click',()=>{
 
 search.addEventListener('input',update);
 const suggestionBox=document.getElementById('searchSuggestions');
-const popularSuggestions=['Cyberbullying meaning','How to stay safe online','How to report cyberbullying','Online privacy tips','What to do about fake accounts','How to support someone being bullied'];
+const popularSuggestions=['Cyberbullying meaning','How to stay safe online','How to report cyberbullying','Online privacy tips','What to do about fake accounts','How to support someone being bullied','Google search','Latest news','Weather today','Sports news'];
 let selectedSuggestion=-1;
 function renderSuggestions(){
- const q=search.value.trim().toLowerCase();
+ const q=search.value.trim();
  if(!q){suggestionBox.innerHTML='';suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');return;}
- const suggestions=popularSuggestions.filter(x=>x.toLowerCase().includes(q)).slice(0,6);
+ const lower=q.toLowerCase();
+ const matches=popularSuggestions.filter(x=>x.toLowerCase().includes(lower));
+ const suggestions=[q,...matches.filter(x=>x.toLowerCase()!==lower)].slice(0,6);
+ if(suggestions.length<5){
+  [q+' meaning',q+' latest news',q+' images',q+' videos',q+' online'].forEach(value=>{
+   if(suggestions.length<6&&!suggestions.some(x=>x.toLowerCase()===value.toLowerCase()))suggestions.push(value);
+  });
+ }
  suggestionBox.innerHTML='';
  selectedSuggestion=-1;
  suggestions.forEach((value,index)=>{
@@ -387,8 +394,8 @@ function renderSuggestions(){
   button.addEventListener('click',()=>{search.value=value;suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');clearButton.hidden=false;runGoogleSearch(false);});
   suggestionBox.append(button);
  });
- suggestionBox.hidden=suggestions.length===0;
- search.setAttribute('aria-expanded',String(!suggestionBox.hidden));
+ suggestionBox.hidden=false;
+ search.setAttribute('aria-expanded','true');
 }
 search.addEventListener('input',renderSuggestions);
 search.addEventListener('keydown',event=>{
@@ -397,7 +404,8 @@ search.addEventListener('keydown',event=>{
  if(event.key==='ArrowDown'||event.key==='ArrowUp'){
   event.preventDefault();selectedSuggestion=(selectedSuggestion+(event.key==='ArrowDown'?1:-1)+options.length)%options.length;
   options.forEach((option,index)=>option.setAttribute('aria-selected',String(index===selectedSuggestion)));
-  if(selectedSuggestion>=0)search.value=options[selectedSuggestion].textContent.trim();
+ }else if(event.key==='Enter'&&selectedSuggestion>=0){
+  event.preventDefault();options[selectedSuggestion].click();
  }else if(event.key==='Escape'){suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');}
 });
 document.addEventListener('click',event=>{if(!event.target.closest('.google-search-form')){suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');}});
