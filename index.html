@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b35">
-<meta name="description" content="Jeffrey Website helps you understand cyberbullying, stay safer online and find practical support.">
-<title>Jeffrey Website — Cyberbullying Help & FAQs</title>
+<meta name="description" content="A Google-style search homepage and independent cyberbullying help centre demo by Jeffrey Website.">
+<title>Google</title>
 <style>
 :root{color-scheme:light;--bg:#f5f7fc;--surface:#fff;--ink:#17213b;--muted:#68738b;--line:#e5e9f2;--navy:#101b35;--navy2:#1b2c50;--accent:#8cf0d0;--accent2:#dffaf1;--purple:#7167e8;--shadow:0 18px 55px #18254a12;--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button,input{font:inherit}.container{width:min(1160px,calc(100% - 40px));margin:auto}
@@ -351,7 +351,7 @@ filters.forEach(button=>button.addEventListener('click',()=>{
  update();
 }));
 search.addEventListener('input',update);
-search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();document.getElementById('webSearch').click();}});
+
 document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';update();search.focus()});
 function setAll(open){items.filter(item=>!item.hidden).forEach(item=>{const button=item.querySelector('.faq-q');button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;});}
 document.getElementById('openAll').addEventListener('click',()=>setAll(true));
@@ -359,20 +359,6 @@ document.getElementById('closeAll').addEventListener('click',()=>setAll(false));
 document.querySelectorAll('.faq-q').forEach(button=>button.addEventListener('click',()=>{
  const open=button.getAttribute('aria-expanded')==='true';
  button.setAttribute('aria-expanded',String(!open));button.nextElementSibling.hidden=open;
-}));
-const themeToggle=document.getElementById('themeToggle');
-themeToggle.addEventListener('click',()=>{
- const dark=document.body.classList.toggle('dark');
- themeToggle.textContent=dark?'☀':'☾';
- themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
-});
-const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
-menuToggle.addEventListener('click',()=>{
- const open=navLinks.classList.toggle('open');
- menuToggle.setAttribute('aria-expanded',String(open));
-});
-navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
- navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');
 }));
 
 document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{
@@ -388,7 +374,7 @@ function runGoogleSearch(lucky=false){
  window.location.href=url;
 }
 document.getElementById('googleSearchForm').addEventListener('submit',event=>{event.preventDefault();runGoogleSearch(false);});
-document.getElementById('webSearch').addEventListener('click',()=>runGoogleSearch(false));
+
 document.getElementById('luckySearch').addEventListener('click',()=>runGoogleSearch(true));
 const clearButton=document.getElementById('clearSearch');
 search.addEventListener('input',()=>{clearButton.hidden=!search.value;});
