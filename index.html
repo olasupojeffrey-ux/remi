@@ -195,6 +195,14 @@ body.dark .awareness-card figcaption span{color:#bdc1c6}
 .suggestion-mark{width:17px;height:17px;display:inline-grid;place-items:center;color:#70757a;font-size:14px;font-weight:700;flex:none}
 .google-app-menu i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:-.3px}
 @media(max-width:620px){.search-suggestions{border-radius:0 0 18px 18px}.search-suggestion{padding:12px 15px}}
+
+/* Search-to-solution panel */
+.answer-panel{width:min(760px,calc(100% - 30px));margin:22px auto 0;padding:23px 25px;background:#fff;border:1px solid #dadce0;border-radius:20px;box-shadow:0 4px 18px #20212418;text-align:left;color:#202124}
+.answer-panel[hidden]{display:none}.answer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.answer-label{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#188038}.answer-top button{border:0;background:#f1f3f4;border-radius:50%;width:30px;height:30px;font-size:20px;cursor:pointer;color:#5f6368}
+.answer-panel h2{font-size:22px;line-height:1.25;margin:13px 0;color:#202124}.answer-panel p{margin:9px 0;color:#4b5563;line-height:1.65}.answer-panel ul{padding-left:22px;color:#4b5563}.answer-panel li{margin:8px 0}.answer-matches{margin-top:16px;padding-top:13px;border-top:1px solid #e5e7eb}.answer-matches strong{font-size:12px;color:#5f6368}.answer-matches button{display:block;width:100%;text-align:left;border:0;background:#f8fafd;color:#1a73e8;padding:10px 12px;border-radius:9px;margin-top:7px;cursor:pointer;font-weight:700}
+body.dark .answer-panel{background:#292a2d;color:#e8eaed;border-color:#3c4043}body.dark .answer-panel h2{color:#e8eaed}body.dark .answer-panel p,body.dark .answer-panel ul{color:#bdc1c6}body.dark .answer-matches{border-color:#3c4043}body.dark .answer-matches button{background:#202124;color:#8ab4f8}
+@media(max-width:620px){.answer-panel{padding:18px}.answer-panel h2{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -229,6 +237,7 @@ body.dark .awareness-card figcaption span{color:#bdc1c6}
    <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden></div>
    <div class="google-actions"><button type="submit">Search the web</button><button type="button" id="luckySearch">Explore this site</button></div>
   </form>
+  <section class="answer-panel" id="answerPanel" aria-live="polite" hidden><div class="answer-top"><span class="answer-label">JEFFREY WEBSITE · QUICK SOLUTION</span><button type="button" id="closeAnswer" aria-label="Close solution">×</button></div><h2 id="answerTitle"></h2><p id="answerIntro"></p><ul id="answerSteps"></ul><p id="answerExtra"></p><div class="answer-matches" id="answerMatches" hidden><strong>Related help questions</strong><div id="answerRelated"></div></div></section>
   <div class="google-languages">Welcome to Jeffrey Website · Search the web or explore the help centre</div>
  </main>
  <div class="google-home-note">A search-inspired homepage made for Jeffrey Website.</div>
@@ -255,78 +264,18 @@ body.dark .awareness-card figcaption span{color:#bdc1c6}
  <div class="section-heading"><span class="eyebrow">Your questions, answered</span><h2>Find the answers you need.</h2><p>Use the search bar above to look up online safety information across the web.</p></div>
  <div class="filter-row" role="group" aria-label="Filter questions"><button class="filter" data-filter="all" aria-pressed="true">All topics</button><button class="filter" data-filter="basics" aria-pressed="false">Understanding it</button><button class="filter" data-filter="respond" aria-pressed="false">Responding</button><button class="filter" data-filter="safety" aria-pressed="false">Online safety</button><button class="filter" data-filter="support" aria-pressed="false">Getting support</button></div>
  <div class="faq-layout"><section aria-label="Frequently asked questions"><div class="faq-tools"><span id="resultCount" aria-live="polite">53 questions</span><div class="tool-buttons"><button class="text-button" id="openAll" type="button">Open all</button><button class="text-button" id="closeAll" type="button">Close all</button></div></div>
- <div class="faq-list" id="faqList">
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
- 
-  
-  
-  
-  
-  
-  
-  
-  
-
-  
-  
-  
-  
-</div><div class="empty" id="empty">No matching questions found. Try another search or choose “All topics”.</div>
+ <div class="faq-list" id="faqList"><article class="faq-item" data-category="basics"><span class="faq-category">Understanding it</span><button class="faq-q" type="button" aria-expanded="false"><span>What counts as cyberbullying?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Cyberbullying is repeated or serious harmful behaviour using phones, games, social media or other digital spaces. It can include insults, threats, humiliating posts, spreading rumours or deliberately sharing private information.</p></div></article>
+<article class="faq-item" data-category="respond"><span class="faq-category">Responding</span><button class="faq-q" type="button" aria-expanded="false"><span>What should I do if people are dragging me online?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>You do not have to argue back. Pause before replying, save relevant evidence where safe, block or mute the accounts, report abusive posts and tell a trusted adult. If there are threats or you feel unsafe, get help promptly.</p></div></article>
+<article class="faq-item" data-category="respond"><span class="faq-category">Responding</span><button class="faq-q" type="button" aria-expanded="false"><span>Should I reply when someone insults me online?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Usually, it is safer not to get pulled into an argument. A short boundary such as “Stop contacting me” may be appropriate if you feel safe, but you can also leave, block and report without replying.</p></div></article>
+<article class="faq-item" data-category="respond"><span class="faq-category">Responding</span><button class="faq-q" type="button" aria-expanded="false"><span>What if someone is spreading rumours about me?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Avoid reposting the rumour or escalating the argument. Keep a record of the post and account, report it to the platform, and speak with a trusted adult or school staff member who can help correct the situation safely.</p></div></article>
+<article class="faq-item" data-category="respond"><span class="faq-category">Responding</span><button class="faq-q" type="button" aria-expanded="false"><span>What should I do if a group chat is bullying me?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>You can mute or leave the group, save relevant messages where safe, report the messages or group, and ask a trusted adult for help. Do not forward hurtful content just to show other people.</p></div></article>
+<article class="faq-item" data-category="respond"><span class="faq-category">Responding</span><button class="faq-q" type="button" aria-expanded="false"><span>What if someone posts an embarrassing picture of me?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Do not retaliate or spread the image further. Save the post link or other details if safe, report it for removal, and tell a trusted adult promptly. If the image is private or intimate, do not download or share it; get adult help immediately.</p></div></article>
+<article class="faq-item" data-category="safety"><span class="faq-category">Online safety</span><button class="faq-q" type="button" aria-expanded="false"><span>How do I block or report someone who is harassing me?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Open the person's profile or the harmful post, use the platform menu, choose Block or Report, and follow the prompts. The exact labels differ by app. Ask a trusted adult to help if you are unsure.</p></div></article>
+<article class="faq-item" data-category="safety"><span class="faq-category">Online safety</span><button class="faq-q" type="button" aria-expanded="false"><span>What evidence should I keep if I am bullied online?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Where safe, note the date, time, username, platform and link. Keep relevant messages or screenshots only when appropriate and lawful. Do not edit, repost or circulate harmful content.</p></div></article>
+<article class="faq-item" data-category="support"><span class="faq-category">Getting support</span><button class="faq-q" type="button" aria-expanded="false"><span>Who can I talk to if online bullying is affecting me?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Tell a parent, caregiver, teacher, school counsellor or another adult you trust. You can show them the account details and explain what has been happening. You deserve support; it is not your fault.</p></div></article>
+<article class="faq-item" data-category="safety"><span class="faq-category">Online safety</span><button class="faq-q" type="button" aria-expanded="false"><span>What if someone creates a fake account pretending to be me?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Report the account as impersonation through the platform, tell friends not to engage with it, secure your own account and let a trusted adult know. Do not try to hack or threaten the fake account.</p></div></article>
+<article class="faq-item" data-category="support"><span class="faq-category">Getting support</span><button class="faq-q" type="button" aria-expanded="false"><span>What should I do if someone threatens me online?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Do not meet or confront the person. Save relevant details if safe, block and report them, and tell a trusted adult immediately. If you believe there is immediate danger, contact local emergency services with adult support.</p></div></article>
+<article class="faq-item" data-category="safety"><span class="faq-category">Online safety</span><button class="faq-q" type="button" aria-expanded="false"><span>How can I make my social media account safer?</span><span class="chevron" aria-hidden="true">+</span></button><div class="faq-answer" hidden><p>Set your account to private, review who can message or tag you, use a strong unique password, turn on two-step verification and avoid sharing your location or personal details publicly.</p></div></article></div><div class="empty" id="empty">No matching questions found. Try another search or choose “All topics”.</div>
  </section>
  <aside class="sidebar" aria-label="Helpful reminders"><div class="side-card featured"><div class="side-icon">♡</div><h3>You are not alone.</h3><p>Being targeted online is not your fault. You deserve respect, safety and support.</p><a href="#support">Find support →</a></div><div class="side-card"><div class="side-icon">▣</div><h3>Keep useful records</h3><p>Where safe, note dates, usernames and links. Share them with a trusted adult who can help.</p></div><div class="side-card"><div class="side-icon">✦</div><h3>Choose kindness</h3><p>Pause before posting. Treat people online with the same respect you would show face to face.</p></div></aside>
  </div>
@@ -344,8 +293,6 @@ body.dark .awareness-card figcaption span{color:#bdc1c6}
 <script>
 const search=document.getElementById('search');
 const items=[...document.querySelectorAll('.faq-item')];
-document.querySelector('.filter-row')?.remove();
-document.querySelector('.faq-layout')?.remove();
 const filters=[...document.querySelectorAll('.filter')];
 const empty=document.getElementById('empty');
 const count=document.getElementById('resultCount');
@@ -380,6 +327,14 @@ const suggestionTopics=[
  'How to recover a hacked account',
  'How to use the internet safely',
  'How to help a friend being bullied',
+ 'People are dragging me online what should I do',
+ 'Everyone is insulting me on social media',
+ 'Someone is spreading rumours about me',
+ 'They are making fun of me in a group chat',
+ 'Someone posted an embarrassing photo of me',
+ 'How do I deal with online hate',
+ 'Someone is threatening me online',
+ 'A fake account is pretending to be me',
  'What is cyberbullying',
  'What to do if someone is bullying me',
  'Where to get help with online safety',
@@ -464,6 +419,35 @@ function openFaqResult(query){
   document.getElementById('faqs').scrollIntoView({behavior:'smooth',block:'start'});
  }
 }
+
+const answerPanel=document.getElementById('answerPanel');
+const solutionData=[
+ {keys:['dragging me','drag me','roasting me','insulting me','making fun of me','online hate','hate comments','calling me names','trolling me','everyone is insulting'],title:'People are targeting or insulting me online',intro:'Being mocked or insulted online can feel overwhelming. You do not have to win an argument or handle it alone.',steps:['Pause and do not reply while upset. Avoid insults or threats back.','Save useful details such as usernames, dates and post links where safe.','Block or mute the accounts and report the abusive posts or messages.','Tell a trusted adult, caregiver or teacher and ask them to help you decide what to do next.'],extra:'If the posts include threats, personal information or attempts to find you offline, tell a trusted adult immediately and seek urgent local help if you may be in danger.'},
+ {keys:['rumour','rumors','rumours','lying about me','spreading stories'],title:'Someone is spreading rumours about me',intro:'You do not need to repost the rumour or start a public argument to defend yourself.',steps:['Keep a record of the post, account and date if safe.','Report the content to the platform and ask a trusted adult or school staff member for help.','If you choose to respond, keep it brief and calm; avoid sharing private details.','Ask friends not to spread or forward the rumour.'],extra:'If the rumour includes threats, private information or serious accusations, involve a trusted adult promptly.'},
+ {keys:['group chat','groupchat','class group','chat group'],title:'I am being bullied in a group chat',intro:'You are allowed to step away from a group that is making you feel unsafe.',steps:['Mute or leave the group if that feels safest.','Keep relevant message details where safe; do not forward harmful posts.','Report abusive messages or the group using the app tools.','Show a trusted adult what is happening and ask for support.'],extra:'Do not arrange to meet or confront the people involved on your own.'},
+ {keys:['embarrassing picture','embarrassing photo','posted my picture','shared my photo','private photo','intimate image'],title:'Someone shared a picture of me without permission',intro:'You deserve privacy and respect. Do not retaliate or share the picture further.',steps:['Do not download, forward or repost an intimate or private image.','Save the post link, account name and date if you can do so safely without copying the image.','Report the post for privacy or harassment and ask the platform to remove it.','Tell a trusted adult immediately so they can help you take the next steps.'],extra:'If the image is intimate or you are being pressured for images, do not respond to demands or send anything. Get help from a trusted adult right away.'},
+ {keys:['threatening me','threat','blackmail','extort','scaring me'],title:'Someone is threatening or pressuring me online',intro:'Take threats seriously. Do not meet the person, pay them, or confront them alone.',steps:['Stop replying and do not agree to meet.','Keep relevant usernames, messages and links if safe.','Block and report the account when it is safe to do so.','Tell a trusted adult immediately and ask them to help you seek appropriate local support.'],extra:'If you believe you or someone else is in immediate danger, contact local emergency services with help from a trusted adult.'},
+ {keys:['fake account','impersonating me','pretending to be me','stole my account'],title:'Someone is pretending to be me online',intro:'A fake account can be reported. You do not need to contact or threaten the person behind it.',steps:['Report the profile as impersonation through the platform.','Tell friends the account is not yours and ask them not to engage with it.','Secure your real account with a new unique password and two-step verification.','Tell a trusted adult and keep the fake profile link for the report.'],extra:'Never share your password or verification codes with anyone claiming they can remove the account.'},
+ {keys:['bullying me','cyberbullying','being bullied','online bully','bully me'],title:'I am being bullied online. What can I do?',intro:'It is not your fault, and you do not have to deal with it by yourself.',steps:['Pause and move away from the conversation if you need to.','Keep useful evidence where safe.','Block or mute the account and report the behaviour.','Tell a trusted adult, caregiver or teacher and ask them to help you make a plan.'],extra:'If there are threats, stalking or pressure to share private images, get adult help immediately.'}
+];
+function showSolution(query){
+ const q=query.toLowerCase();
+ const match=solutionData.find(item=>item.keys.some(key=>q.includes(key)));
+ if(!match)return false;
+ document.getElementById('answerTitle').textContent=match.title;
+ document.getElementById('answerIntro').textContent=match.intro;
+ const list=document.getElementById('answerSteps');list.replaceChildren();
+ match.steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;list.append(li);});
+ document.getElementById('answerExtra').textContent=match.extra;
+ const related=items.filter(item=>item.textContent.toLowerCase().split(/\\s+/).some(word=>word.length>4&&q.includes(word)));
+ const relatedBox=document.getElementById('answerMatches'),relatedList=document.getElementById('answerRelated');relatedList.replaceChildren();
+ related.slice(0,3).forEach(item=>{const b=document.createElement('button');b.type='button';b.textContent=item.querySelector('.faq-q').textContent.trim();b.addEventListener('click',()=>{answerPanel.hidden=true;openFaqResult(b.textContent);});relatedList.append(b);});
+ relatedBox.hidden=!related.length;answerPanel.hidden=false;
+ answerPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ return true;
+}
+document.getElementById('closeAnswer').addEventListener('click',()=>{answerPanel.hidden=true;});
+
 function runGoogleSearch(lucky=false){
  const query=search.value.trim();
  if(!query){search.focus();return;}
@@ -472,9 +456,12 @@ function runGoogleSearch(lucky=false){
 }
 document.getElementById('googleSearchForm').addEventListener('submit',event=>{
  event.preventDefault();
- const query=search.value.trim().toLowerCase();
+ const rawQuery=search.value.trim();
+ const query=rawQuery.toLowerCase();
+ suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');
+ if(showSolution(query))return;
  const faqMatch=query&&items.some(item=>item.textContent.toLowerCase().includes(query));
- if(faqMatch){suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');openFaqResult(search.value);}
+ if(faqMatch){openFaqResult(rawQuery);}
  else{runGoogleSearch(false);}
 });
 
