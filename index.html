@@ -105,6 +105,27 @@ body.dark .resource-card strong{color:#e8eaed}
 body.dark .resource-card span:last-child,body.dark .resource-note{color:#bdc1c6}
 body.dark .web-search-button{background:#292a2d;border-color:#5f6368;color:#8ab4f8}
 @media(max-width:620px){.resource-grid{grid-template-columns:1fr}.web-resources{padding:48px 0}}
+
+/* Refined Chrome-style search omnibox */
+.chrome-omnibox{width:min(720px,100%);height:62px;margin:30px auto 17px;padding:0 10px 0 17px;display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #dfe1e5;border-radius:999px;box-shadow:0 1px 6px #20212420;transition:box-shadow .18s,border-color .18s}
+.chrome-omnibox:hover,.chrome-omnibox:focus-within{border-color:transparent;box-shadow:0 2px 10px #20212435}
+.google-g{width:25px;height:25px;display:grid;place-items:center;flex:0 0 25px;font-size:23px;font-weight:800;font-family:Arial,sans-serif;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 70%,#ea4335 70% 84%,#4285f4 84%);color:transparent;background-clip:text;-webkit-background-clip:text}
+.omnibox-search-icon{font-size:23px;color:#9aa0a6;line-height:1}
+.chrome-omnibox input{min-width:0;flex:1;height:100%;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#202124;font-size:16px}
+.chrome-omnibox input::-webkit-search-cancel-button{display:none}
+.omnibox-clear{border:0;background:transparent;color:#5f6368;font-size:24px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:50%}
+.omnibox-clear:hover{background:#f1f3f4}
+.omnibox-divider{height:28px;width:1px;background:#dadce0}
+.omnibox-submit{height:40px;min-width:112px;padding:0 16px;border:0;border-radius:22px;background:#1a73e8;color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:background .18s,box-shadow .18s}
+.omnibox-submit:hover{background:#1765cc;box-shadow:0 1px 4px #1a73e84a}
+.submit-short{display:none}
+.web-search-button{display:none!important}
+@media(max-width:520px){.chrome-omnibox{height:56px;gap:9px;padding-left:13px;margin:23px auto 15px}.google-g{width:21px;height:21px;flex-basis:21px;font-size:20px}.omnibox-search-icon{font-size:20px}.chrome-omnibox input{font-size:14px}.omnibox-submit{min-width:54px;height:36px;padding:0 12px}.submit-full{display:none}.submit-short{display:inline}.omnibox-divider{height:24px}}
+body.dark .chrome-omnibox{background:#292a2d;border-color:#5f6368;box-shadow:0 1px 6px #0005}
+body.dark .chrome-omnibox input{color:#e8eaed}
+body.dark .omnibox-search-icon,body.dark .omnibox-clear{color:#bdc1c6}
+body.dark .omnibox-clear:hover{background:#3c4043}
+
 </style>
 </head>
 <body>
@@ -119,8 +140,7 @@ body.dark .web-search-button{background:#292a2d;border-color:#5f6368;color:#8ab4
   <section class="chrome-hero container">
    <span class="eyebrow">A kinder, safer digital world</span><h1>What would you like to <span>know?</span></h1>
    <p class="hero-copy">Ask a question about cyberbullying, online safety or getting help. Search the guide to find clear, practical answers.</p>
-   <div class="search-wrap chrome-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Ask a question… e.g. “How do I report cyberbullying?”" aria-label="Ask a question about cyberbullying or online safety"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
-   <button class="web-search-button" id="webSearch" type="button">Search the web with Google ↗</button><div class="quick-prompts"><span>Try asking:</span><button type="button" data-question="How do I report cyberbullying?">How do I report it?</button><button type="button" data-question="How can I protect my privacy online?">How do I stay safe?</button><button type="button" data-question="What should I do if someone cyberbullies me?">What should I do?</button></div>
+   <div class="chrome-omnibox" role="search"><span class="google-g" aria-hidden="true"><b>G</b></span><span class="omnibox-search-icon" aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search Stand Up Online or ask a question" aria-label="Search cyberbullying and online safety answers"><button class="omnibox-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear">×</button><span class="omnibox-divider" aria-hidden="true"></span><button class="omnibox-submit" id="webSearch" type="button"><span class="submit-full">Google Search</span><span class="submit-short">Web</span></button></div><div class="quick-prompts"><span>Try asking:</span><button type="button" data-question="How do I report cyberbullying?">How do I report it?</button><button type="button" data-question="How can I protect my privacy online?">How do I stay safe?</button><button type="button" data-question="What should I do if someone cyberbullies me?">What should I do?</button></div>
   </section>
  </div>
 </header>
@@ -233,6 +253,7 @@ filters.forEach(button=>button.addEventListener('click',()=>{
  update();
 }));
 search.addEventListener('input',update);
+search.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();document.getElementById('webSearch').click();}});
 document.getElementById('clearSearch').addEventListener('click',()=>{search.value='';update();search.focus()});
 function setAll(open){items.filter(item=>!item.hidden).forEach(item=>{const button=item.querySelector('.faq-q');button.setAttribute('aria-expanded',String(open));button.nextElementSibling.hidden=!open;});}
 document.getElementById('openAll').addEventListener('click',()=>setAll(true));
