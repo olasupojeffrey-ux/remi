@@ -451,7 +451,7 @@ document.getElementById('closeAnswer').addEventListener('click',()=>{answerPanel
 function runGoogleSearch(lucky=false){
  const query=search.value.trim();
  if(!query){search.focus();return;}
- const url='https://www.google.com/search?q='+encodeURIComponent(query)+(lucky?'&btnI=1':'');
+ const url='results.html?q='+encodeURIComponent(query)+(lucky?'&explore=1':'');
  window.location.href=url;
 }
 document.getElementById('googleSearchForm').addEventListener('submit',event=>{
