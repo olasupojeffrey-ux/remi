@@ -187,12 +187,21 @@ body.dark .awareness-card figcaption span{color:#bdc1c6}
 /* Search autocomplete */
 .google-search-form{position:relative}
 .google-search-box{position:relative}
-.search-suggestions{position:absolute;z-index:30;top:calc(100% - 1px);left:0;right:0;background:#fff;border:1px solid #dfe1e5;border-top:0;border-radius:0 0 22px 22px;box-shadow:0 5px 14px #20212422;padding:7px 0;text-align:left;overflow:hidden}
+.search-suggestions{position:absolute;z-index:30;top:calc(100% - 1px);left:0;right:0;background:#fff;border:1px solid #e2e8f0;border-top:0;border-radius:0 0 24px 24px;box-shadow:0 18px 42px #172b4d24;padding:9px 8px 12px;text-align:left;overflow:hidden}
 .search-suggestions[hidden]{display:none}
 .google-search-box:has(+ .search-suggestions:not([hidden])){border-radius:24px 24px 0 0;box-shadow:0 2px 8px #20212422}
-.search-suggestion{width:100%;display:flex;align-items:center;gap:13px;padding:10px 18px;border:0;background:#fff;color:#303134;text-align:left;font:14px Arial,sans-serif;cursor:pointer}
-.search-suggestion:hover,.search-suggestion[aria-selected="true"]{background:#f1f3f4}
-.suggestion-mark{width:17px;height:17px;display:inline-grid;place-items:center;color:#70757a;font-size:14px;font-weight:700;flex:none}
+.suggestion-heading{display:flex;align-items:center;justify-content:space-between;padding:10px 13px 9px;color:#8491a5;font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase}
+.suggestion-heading span:last-child{font-size:10px;font-weight:600;letter-spacing:0;text-transform:none;color:#a0aaba}
+.search-suggestion{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:13px;background:transparent;color:#263247;text-align:left;font:14px Arial,sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.search-suggestion:hover,.search-suggestion[aria-selected="true"]{background:#f1f6ff}
+.suggestion-mark{width:34px;height:34px;border-radius:11px;display:inline-grid;place-items:center;color:#2768d8;background:#edf4ff;font-size:19px;font-weight:700;flex:none}
+.suggestion-label{flex:1;min-width:0;line-height:1.4}
+.suggestion-arrow{color:#9aa7b8;font-size:17px;opacity:0;transition:opacity .15s,transform .15s}
+.search-suggestion:hover .suggestion-arrow,.search-suggestion[aria-selected="true"] .suggestion-arrow{opacity:1;transform:translateX(2px)}
+body.dark .search-suggestions{background:#252a34;border-color:#414b5d;box-shadow:0 18px 42px #0007}
+body.dark .suggestion-heading{color:#9ba9bd}body.dark .suggestion-heading span:last-child{color:#8391a6}
+body.dark .search-suggestion{color:#e8edf5}body.dark .search-suggestion:hover,body.dark .search-suggestion[aria-selected="true"]{background:#303c50}
+body.dark .suggestion-mark{background:#263d60;color:#a9c8ff}body.dark .suggestion-arrow{color:#a8b5c7}
 .google-app-menu i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:-.3px}
 @media(max-width:620px){.search-suggestions{border-radius:0 0 18px 18px}.search-suggestion{padding:12px 15px}}
 
@@ -391,12 +400,19 @@ function renderSuggestions(){
  }
  suggestionBox.innerHTML='';
  selectedSuggestion=-1;
+ const heading=document.createElement('div');
+ heading.className='suggestion-heading';
+ const headingLabel=document.createElement('span');headingLabel.textContent='Suggested searches';
+ const headingHint=document.createElement('span');headingHint.textContent='Choose a search';
+ heading.append(headingLabel,headingHint);
+ suggestionBox.append(heading);
  suggestions.slice(0,7).forEach((value,index)=>{
   const button=document.createElement('button');
   button.type='button';button.className='search-suggestion';button.setAttribute('role','option');button.setAttribute('aria-selected','false');
   const mark=document.createElement('span');mark.className='suggestion-mark';mark.textContent='⌕';
-  const label=document.createElement('span');label.textContent=value;
-  button.append(mark,label);
+  const label=document.createElement('span');label.className='suggestion-label';label.textContent=value;
+  const arrow=document.createElement('span');arrow.className='suggestion-arrow';arrow.textContent='↗';
+  button.append(mark,label,arrow);
   button.addEventListener('mousedown',event=>event.preventDefault());
   button.addEventListener('click',()=>{search.value=value;suggestionBox.hidden=true;search.setAttribute('aria-expanded','false');clearButton.hidden=false;runGoogleSearch(false);});
   suggestionBox.append(button);
